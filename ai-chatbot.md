@@ -42,14 +42,27 @@ Users can execute the `/ai-config` command followed by their question. The bot w
 
 ## 3. 🎨 AI Image Generation (`/imagine`)
 
-The `/imagine` command allows members to create custom artwork by typing descriptive text prompts:
+In **Razor v2.0.9 and newer**, AI image generation is powered by **Pollinations AI**, a completely free service that requires **no API key or setup configuration**. Members can generate custom artwork instantly by executing the `/imagine` command or interacting with the AI Chatbot!
 
 ```text
-/imagine prompt:A futuristic cybernetic city under neon rain, detailed, 4k model:Rsn Labs
+/imagine prompt:A futuristic cybernetic city under neon rain, detailed, 4k
 ```
 
-### Retrieving the Image Generation API Key:
-Razor uses the **Rsn Labs** API to handle dynamic image generation. Follow these steps to obtain your free API key:
+<Note>
+  **Zero Setup Required (Razor v2.0.9+)**  
+  Razor v2.0.9+ works out of the box with zero setup needed for image generation. Built-in NSFW filters and direct image attachments are automatically handled.
+</Note>
+
+---
+
+### 📜 Legacy Guide: Rsn Labs API Key Setup (Razor v2.0.8 or Older)
+
+<Warning>
+  **Legacy Instructions (Razor v2.0.8 or older)**  
+  This guide is exclusively for users running **Razor v2.0.8 or older**. If you are using **Razor v2.0.9 or newer**, no API key is needed and you can ignore the steps below.
+</Warning>
+
+Older versions of Razor (v2.0.8 and below) used the **Rsn Labs** API to handle dynamic image generation. Follow these steps if you are configuring an older version:
 
 1. **Join the Discord Server** — Join the official [Rsn Labs Discord Server](https://discord.gg/tQtAdqe8).
 2. **Locate Bot Commands Channel** — Head over to the [#bot-commands](https://discord.com/channels/1153324895883776002/1164593567600218132) channel.

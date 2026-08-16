@@ -8,7 +8,42 @@ All notable changes to the **Razor** project will be documented in this file to 
 
 ---
 
-## v2.0.8 (Latest)
+## v2.0.9 (Latest)
+
+<Note>
+  Major feature update introducing AI Anti-Scam Automod (Gemini Vision), Unified Mod Case System, Temporary Roles, Component V2 upgrades, User Apps support, and zero-config Pollinations AI image generation.
+</Note>
+
+### ✦ Added
+- **AI Anti-Scam Automod (`/anti-scam`)** — Gemini Vision-powered image automod system to detect crypto scam, phishing, and fake giveaway images with auto-ban/kick/timeout, logging, and role/channel whitelisting.
+- **Unified Mod Case System (`/case`)** — Full moderation case management (`/case view`, `edit`, `history`, `delete`) with atomic auto-incrementing case IDs and automated logging integrated into `/warn`, `/ban`, `/kick`, `/timeout`, `/unban`, and `/untimeout`.
+- **Temporary Roles System (`/temprole`)** — Automated temporary role assignment (`/temprole give`, `remove`, `list`) with 60-second background expiry cron, DM notifications, and role hierarchy safety checks.
+- **Zero-Config AI Image Generator (`/imagine`)** — Built-in free AI image generation using Pollinations AI with NSFW safety filters and direct image attachments (no API key required).
+- **User-Installable Slash Commands (User Apps)** — Support for User Apps on user-facing commands (`/userinfo`, `/bot`, `/help`, `/tools`, `/fun`, `/rank`, `/leaderboard`, `/serverinfo`).
+- **Counting Channel Auto-Updater** — Automatic channel topic updater for counting channels with rate-limit queue management.
+
+### ◈ Changed
+- **Component V2 Migrations** — Migrated `Autorole`, `Auto-Responder`, and `Counting` setup flows to interactive Discord Component V2 UI containers.
+- **Redesigned `/serverinfo`** — Interactive Component V2 button tabs (Overview, Channels & Roles, Features & Emojis, Banner link), modern Discord styling, and User Apps support.
+- **Expanded AI Chatbot Knowledge Base** — Added real-time date/time, server stats, channel info, user identity, and full bot feature awareness, plus fixed persona identity.
+- **Autorole Web Dashboard Improvements** — Updated autorole dashboard web page and API routes to support Rules Screening, Assignment Delay, Auto-Removal on Leave, and Log Channels.
+- **GPU-Accelerated Dashboard Animations** — Added smooth page entry fade and slide-up animations with zero-flash sidebar rendering in `sidebar.js`.
+- **Console Logging Overhaul** — Minimalist logging design with colored categories, status icons (✓, 🚀, ⏳, ⚠️, ❌), indented stack trace formatting, and startup summary table.
+- **Updated Deprecated Options & Status Config** — Updated deprecated response options to `MessageFlags.Ephemeral` and added configurable bot status rotation in `config.js`.
+- **Licensing Security Safeguards** — Enhanced licensing system security and internal verification safeguards.
+
+### ✔ Fixed
+- **Leaderboard Sorting** — Fixed leveling and voice leaderboard sorting by Level and Total XP.
+- **Voice Rank Position** — Fixed position calculation in `/rank voice`.
+- **Logging Panel Timeout** — Fixed timeout error and console log spam in logging system.
+- **AI Chatbot Anti-Spam** — Fixed false positives in AI chatbot spam filter.
+
+### ✖ Removed
+- **Unused Image API Config** — Removed deprecated `imageGenAPI` (RSN Labs) configuration from `config.js`.
+
+---
+
+## v2.0.8 (Legacy)
 
 <Note>
   This update introduces advanced billing integration via Stripe, a fully featured Developer Admin Control Panel, automated warn decays, server statistics counters, and improved stability through Discord.js sharding.
