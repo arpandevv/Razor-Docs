@@ -1,7 +1,9 @@
----
+﻿---
 title: "MongoDB Atlas Setup"
 description: "A step-by-step guide to creating a free database on MongoDB Atlas and retrieving your connection URL."
 icon: "database"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 To store bot data, guild configurations, economy records, and settings, Razor relies on a MongoDB database. Follow this guide to set up a free cloud database cluster and obtain your connection URL.

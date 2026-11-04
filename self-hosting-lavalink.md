@@ -2,6 +2,8 @@
 title: "Self-Hosting Lavalink (NodeLink)"
 description: "A complete guide to self-hosting a high-performance NodeLink audio server on Local PC, Linux VPS, Pterodactyl, and Docker, and linking it to Razor Bot."
 icon: "volcano"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 To power Razor's high-fidelity music engine without relying on unpredictable public Lavalink servers, you can self-host your own dedicated audio node. 

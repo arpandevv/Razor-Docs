@@ -1,7 +1,9 @@
----
+﻿---
 title: "Change Logs"
 description: "Review all release updates, bug fixes, and features added to Razor."
 icon: "clock"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 All notable changes to the **Razor** project will be documented in this file to keep you informed of our continuous improvements.

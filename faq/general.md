@@ -1,7 +1,9 @@
----
+﻿---
 title: "General FAQs"
 description: "Everything you need to know about the Razor experience."
 icon: "circle-question"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 Everything you need to know about the Razor experience.

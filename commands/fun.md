@@ -1,7 +1,9 @@
----
+﻿---
 title: "Fun Commands"
 description: "Provide interactive mini-games and social commands for your server members."
 icon: "face-smile"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 <Note>

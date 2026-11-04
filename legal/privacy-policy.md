@@ -1,7 +1,9 @@
----
+﻿---
 title: "Privacy Policy"
 description: "Privacy policy and data collection rules for Razor."
 icon: "user-shield"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 **Last Updated**: 06/22/2026

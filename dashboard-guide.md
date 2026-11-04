@@ -1,7 +1,9 @@
----
+﻿---
 title: "Dashboard Setup Guide"
 description: "Learn how to configure, run, and secure the Web Dashboard for Razor."
 icon: "window-maximize"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 <Note>

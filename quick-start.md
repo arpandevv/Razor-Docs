@@ -1,7 +1,9 @@
----
+﻿---
 title: "Quick Start"
 description: "Adding Razor to your Discord server takes less than 30 seconds."
 icon: "rocket"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 > **Ready to revolutionize your Discord server?** Adding Razor takes less than 30 seconds.

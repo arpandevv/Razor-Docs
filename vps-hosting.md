@@ -1,7 +1,9 @@
----
+﻿---
 title: "24/7 VPS Hosting (PM2)"
 description: "Deploy Razor and its Web Dashboard to a Linux VPS and keep it running 24/7 using PM2."
 icon: "server"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 To keep **Razor** and its **Web Dashboard** online 24/7, you should host them on a Virtual Private Server (VPS) running Linux (e.g., Ubuntu). 

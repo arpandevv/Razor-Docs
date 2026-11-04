@@ -1,7 +1,9 @@
----
+﻿---
 title: "Setup Commands"
 description: "Configure your server's settings and modules directly inside Discord."
 icon: "screwdriver-wrench"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 <Note>

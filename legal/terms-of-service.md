@@ -1,7 +1,9 @@
----
+﻿---
 title: "Terms & Conditions"
 description: "Terms of service and legal agreement for using Razor."
 icon: "gavel"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 **Last Updated**: 06/22/2026

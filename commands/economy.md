@@ -1,7 +1,9 @@
----
+﻿---
 title: "Economy Commands"
 description: "Engage your community with Razor's built-in virtual currency and shop systems."
 icon: "coins"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 <Note>

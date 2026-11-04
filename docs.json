@@ -8,6 +8,13 @@
     "dark": "#fe394a"
   },
   "favicon": "/Public/img/razor.ico",
+  "seo": {
+    "metatags": {
+      "og:image": "/Public/img/razor-banner.png",
+      "twitter:image": "/Public/img/razor-banner.png",
+      "twitter:card": "summary_large_image"
+    }
+  },
   "navigation": {
     "groups": [
       {

@@ -1,7 +1,9 @@
----
+﻿---
 title: "Moderation Commands"
 description: "Enterprise-grade tools to secure and manage your server."
 icon: "gavel"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 <Note>

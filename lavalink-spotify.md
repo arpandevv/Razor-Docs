@@ -1,7 +1,9 @@
----
+﻿---
 title: "Lavalink & Spotify Setup"
 description: "Connect your bot to Lavalink nodes and configure Spotify integration for high-fidelity music playback."
 icon: "music"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 Razor features a high-fidelity, sharded music system powered by **Lavalink** and **Kazagumo**. It supports searching, queueing, and playing music tracks from **Spotify**, YouTube, and Soundcloud.

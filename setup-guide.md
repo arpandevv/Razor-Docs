@@ -1,7 +1,9 @@
----
+﻿---
 title: "Bot Setup Guide"
 description: "Follow this comprehensive, step-by-step master guide to compile, configure, and launch Razor."
 icon: "book-open"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 Follow this comprehensive, step-by-step master guide to compile, configure, and launch your very own instance of Razor from the source code.

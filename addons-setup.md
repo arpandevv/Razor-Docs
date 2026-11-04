@@ -1,7 +1,9 @@
----
+﻿---
 title: "Addons Setup"
 description: "Learn how to expand Razor Bot with powerful plugins including the Advanced Anti-Nuke and Playlist Manager addons."
 icon: "puzzle-piece"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 Razor supports optional addons to extend the bot's core functionality. This guide walks you through installing addons and setting up the premium **Advanced Anti-Nuke Addon** and the **Playlist Manager Addon**.

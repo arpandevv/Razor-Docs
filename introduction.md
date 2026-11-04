@@ -1,7 +1,9 @@
----
+﻿---
 title: "Introduction"
 description: "Razor is an elite, all-in-one Discord bot engineered to elevate your community experience."
 icon: "house"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 **Razor** is an elite, all-in-one Discord bot engineered to elevate your community experience. From advanced auto-moderation to seamless music playback and sophisticated web administration, Razor delivers enterprise-grade tools with zero friction.

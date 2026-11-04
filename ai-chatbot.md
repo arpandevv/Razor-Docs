@@ -1,7 +1,9 @@
----
+﻿---
 title: "AI Chatbot & Image Gen"
 description: "Configure Google Gemini, OpenAI, or Anthropic models and set up automated AI chatting and image creation."
 icon: "robot"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 Razor features a built-in AI module powered by leading large language models (Google Gemini, OpenAI, and Anthropic). It supports two primary systems:

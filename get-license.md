@@ -1,7 +1,9 @@
----
+﻿---
 title: "Get License"
 description: "A complete step-by-step guide on how to acquire and manage your Razor Bot license keys."
 icon: "key"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
 ---
 
 To use the full capabilities of **Razor**, you need a valid license key. Follow this step-by-step guide to retrieve, activate, and manage your license.
