@@ -8,7 +8,38 @@ All notable changes to the **Razor** project will be documented in this file to 
 
 ---
 
-## v2.0.9 (Latest)
+## v3.0.0 (Latest)
+
+<Note>
+  **Released: September 29, 2026** — [BuiltByBit Update #284613](https://builtbybit.com/resources/razor-a-multipurpose-discord-bot.29648/update/284613/)  
+  A major modernization release featuring zero deprecation warnings, 4 brand-new core community systems, hardened database concurrency, and automated rate-limit protections.
+</Note>
+
+### ✦ Added
+- **Announcements Scheduler (`/schedule`)** — Set up one-time or recurring announcements (hourly, daily, weekly, monthly) with custom embeds, target channels, and live previews.
+- **Automated Birthday Engine (`/birthday`)** — Automated birthday engine with age calculation, countdown lists, celebratory embeds, and auto 24-hour celebration roles.
+- **Voice Metrics & Analytics (`/voicestats`)** — Comprehensive voice metrics (daily, weekly, monthly & all-time) with peak-hour ASCII charts and member leaderboards.
+- **7-Day Server Summary (`/activity`)** — 7-day server summary tracking message volume trends, voice hours, net member growth, and top active channels.
+
+### ◈ Changed
+- **Atomic Economy Hardening** — Rewrote `coinflip`, `slots`, `blackjack`, `heist`, `rob`, `deposit`, and `give` using atomic MongoDB operations to eliminate coin duplication exploits.
+- **Rate-Limit Safety (Anti-429 Protection)** — Added execution delay loops and private confirmation dialogs to mass-moderation commands (`/kickall`, `/mass-unban`).
+- **Canvas Image Performance** — Added instant deferred replies on image manipulation commands to stop 3,000ms Discord interaction timeout crashes.
+- **Modern Handles & Unified Styling** — Updated tag formatting to support modern Discord usernames and aligned all bot embeds to official Razor Red (`#fe394a`).
+
+### ✔ Fixed
+- **Discord.js v14 Deprecation Overhaul** — Updated 21 command modules to remove deprecated `{ fetchReply: true }` options and eliminate console warnings.
+- **64-bit Permission Bitmask Logic** — Migrated 32-bit permission checks to 64-bit BigInt bitmasks (`perms & 0x8n`), fixing false denials for server administrators.
+- **Data Persistence Bug** — Fixed nested mixed-schema mutations silently failing to save in MongoDB logging setups by utilizing atomic `$set` operations.
+- **Memory Leak & Crash Guards** — Fixed Snipe cache memory leak with a 15-minute TTL cleaner, fixed null banner URL crash in utilities, and patched ticket panels against 0-category `RangeError` exceptions.
+
+<Info>
+  **Audit Summary**: 309 JS Files Audited • 0 Syntax Errors • 100% Discord.js v14 Ready • Production Build
+</Info>
+
+---
+
+## v2.0.9 (Legacy)
 
 <Note>
   Major feature update introducing AI Anti-Scam Automod (Gemini Vision), Unified Mod Case System, Temporary Roles, Component V2 upgrades, User Apps support, and zero-config Pollinations AI image generation.

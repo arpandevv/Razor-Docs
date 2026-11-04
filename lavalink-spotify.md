@@ -15,22 +15,31 @@ To enable the music system, you must configure a working Lavalink node and provi
 Lavalink is an external audio standalone provider that handles music voice connections, taking the CPU load off your main bot process.
 
 ### Configuration Fields
-Open your `config.js` file and locate the `lavalink` object:
+Open your `config.js` file and locate the `lavalink` configuration:
 
 ```javascript
-  // Lavalink server configuration
-  lavalink: {
-    name: "Razor Node",
-    url: "sg1-nodelink.nyxbot.app:3000", // Host address and port of the node
-    auth: "nyxbot.app/support",         // Connection password/authorization
-    secure: false,                      // Set to true if connection uses SSL (wss://)
-  },
+  // ── Lavalink Music Servers ─────────────────────────────────────────────────
+  // Nodes are tried in order. Automatic failover occurs on disconnect.
+  lavalink: [
+    {
+      name: "Primary Public Node",
+      url: process.env.LAVALINK_URL || "lavalink.jirayu.net:443",
+      auth: process.env.LAVALINK_AUTH || "youshallnotpass",
+      secure: true,
+    },
+    {
+      name: "Backup Local NodeLink",
+      url: "localhost:3000", // or localhost:2334 / localhost:2333
+      auth: "youshallnotpass",
+      secure: false,
+    },
+  ],
 ```
 
 ### Finding Lavalink Nodes
 If the default node is offline, you have two options:
-1. **Use Public Nodes**: You can find list of free, community-run public Lavalink nodes from sites like [lavalink.darrennathanael.com](https://lavalink.darrennathanael.com/) or Discord lists.
-2. **Self-Host Lavalink**: Deploy your own private node on your VPS using Java and the Lavalink `.jar` server. This guarantees 100% uptime and no sharing of bandwidth.
+1. **Use Public Nodes**: You can find a list of free, community-run public Lavalink nodes from sites like [lavalink.darrennathanael.com](https://lavalink.darrennathanael.com/) or Discord community lists.
+2. **Self-Host NodeLink (Recommended)**: Follow our dedicated [Self-Hosting Lavalink (NodeLink)](/self-hosting-lavalink) guide to run your own zero-lag, private audio server on your Local PC, Linux VPS, Pterodactyl panel, or Docker with automatic multi-node failover!
 
 ---
 
