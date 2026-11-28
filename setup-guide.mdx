@@ -1,0 +1,526 @@
+﻿---
+title: "Setup Guide"
+description: "Install, configure and launch Razor Bot v3.x.x on Windows, Linux VPS, Pterodactyl, macOS or Docker."
+icon: "rocket"
+"og:image": "/Public/img/razor-banner.png"
+"twitter:image": "/Public/img/razor-banner.png"
+---
+
+<div align="center">
+
+# ⚡ Razor Bot v3.x.x
+
+**Download → Install → Fill `.env` → Launch.** That's it.
+
+</div>
+
+<CardGroup cols={2}>
+  <Card title="Get your License" icon="key" href="https://license.razorbot.online/">
+    Claim your `XXXX-XXXX-XXXX-XXXX` key
+  </Card>
+  <Card title="Support Server" icon="discord" href="https://discord.gg/wTwXdx7VR9">
+    Stuck? We reply fast
+  </Card>
+</CardGroup>
+
+---
+
+## 📋 Requirements
+
+| | Minimum | Recommended |
+| :-- | :-- | :-- |
+| 🟢 **Node.js** | `v20+` | [`v22 LTS`](https://nodejs.org/) |
+| 🍃 **MongoDB** | `v6.0+` | [Atlas Free M0](https://docs.razorbot.online/mongodb-setup) |
+| 💻 **IDE** | `Visual Studio Code` | [Microsoft Download Link](https://code.visualstudio.com/download) |
+| 🔑 **License Key** | Razor v3.x.x | [License Portal](https://license.razorbot.online/) |
+| 💾 **RAM** | `512 MB` | `1–2 GB` |
+
+
+<Info>
+  You'll need your bot's credentials from the [Discord Developer Portal](https://discord.com/developers/applications). Where to find each one is listed in [Step 2](#step-2-fill-in-your-env). Need a database first? Follow the [MongoDB Setup Guide](https://docs.razorbot.online/mongodb-setup).
+</Info>
+
+---
+
+## 🖥️ Step 1: Install
+
+<Tabs>
+
+<Tab title="Windows" icon="windows">
+<Steps>
+<Step title="Install Node.js and Git">
+Download [Node.js LTS](https://nodejs.org/) and [Git](https://git-scm.com/downloads/win). Keep the default options, then check:
+```powershell
+node -v
+npm -v
+```
+</Step>
+<Step title="Extract Razor">
+Unzip `Razor v3.x.x.zip` into a folder like `C:\RazorBot`, then open PowerShell there:
+```powershell
+cd "C:\RazorBot"
+```
+</Step>
+<Step title="Install dependencies">
+```powershell
+npm install
+```
+<Tip>
+  Peer dependency errors? Run `npm install --force`.
+</Tip>
+</Step>
+<Step title="Create your .env">
+```powershell
+copy .env.example .env
+```
+Make sure the file doesn't end in `.txt`. Then continue to [Step 2](#step-2-fill-in-your-env).
+</Step>
+<Step title="Launch">
+```powershell
+npm start
+```
+</Step>
+</Steps>
+</Tab>
+
+<Tab title="Linux VPS" icon="linux">
+<Steps>
+<Step title="Connect via SSH">
+```bash
+ssh root@YOUR_SERVER_IP
+```
+</Step>
+<Step title="Install Node.js 22">
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y curl git build-essential unzip
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+node -v
+```
+</Step>
+<Step title="Upload and extract Razor">
+Upload the zip with [FileZilla](https://filezilla-project.org/) or [WinSCP](https://winscp.net/), then:
+```bash
+mkdir -p /home/razor && cd /home/razor
+unzip "Razor v3.x.x.zip"
+```
+</Step>
+<Step title="Install dependencies">
+```bash
+npm install --production
+```
+</Step>
+<Step title="Create your .env">
+```bash
+cp .env.example .env
+nano .env
+```
+Fill it in ([Step 2](#step-2-fill-in-your-env)), then `Ctrl + O`, `Enter`, `Ctrl + X` to save.
+</Step>
+<Step title="Run 24/7 with PM2">
+```bash
+sudo npm install -g pm2
+pm2 start load.js --name "razor-bot"
+pm2 save
+pm2 startup
+```
+Run the `sudo env PATH=...` command that `pm2 startup` prints.
+</Step>
+</Steps>
+
+<AccordionGroup>
+  <Accordion title="Useful PM2 commands" icon="terminal">
+    | Command | What it does |
+    | :-- | :-- |
+    | `pm2 logs razor-bot` | Live logs and errors |
+    | `pm2 status` | CPU and RAM usage |
+    | `pm2 restart razor-bot` | Restart after editing `.env` or `config.js` |
+    | `pm2 stop razor-bot` | Stop the bot |
+  </Accordion>
+  <Accordion title="Using the Web Dashboard? Open the port" icon="shield">
+    ```bash
+    sudo ufw allow 5500/tcp
+    sudo ufw reload
+    ```
+  </Accordion>
+</AccordionGroup>
+</Tab>
+
+<Tab title="Pterodactyl" icon="server">
+<Steps>
+<Step title="Check the Node version">
+In **Startup**, set the Docker image to **Node.js 20 or 22**, for example `ghcr.io/parkervcp/yolks:nodejs_22`.
+</Step>
+<Step title="Set the startup file">
+Set it to `load.js` (or leave `npm start`).
+<Warning>
+  Never use `index.js`. `load.js` starts the ShardingManager and DNS fix that Razor needs.
+</Warning>
+</Step>
+<Step title="Upload your files">
+Zip everything **except `node_modules`**, drag it into **File Manager**, then click `...` → **Unarchive**.
+</Step>
+<Step title="Create your .env">
+Rename `.env.example` to `.env`, open it, fill it in ([Step 2](#step-2-fill-in-your-env)) and click **Save Content**.
+</Step>
+<Step title="Install and start">
+If packages don't auto-install, run this in the **Console**:
+```bash
+npm install
+```
+Then click **Start**.
+</Step>
+</Steps>
+
+<Accordion title="Web Dashboard on Pterodactyl" icon="chart-line">
+Grab a spare port from the **Network** tab (e.g. `25570`) and set:
+```env
+DASHBOARD_PORT=25570
+DASHBOARD_DOMAIN=http://YOUR_SERVER_IP:25570
+```
+Then add `http://YOUR_SERVER_IP:25570/callback` to **Redirects** in the Developer Portal → OAuth2.
+</Accordion>
+</Tab>
+
+<Tab title="macOS" icon="apple">
+<Steps>
+<Step title="Install Homebrew and Node.js">
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install node@22 git
+node -v
+```
+Skip the first line if you already have [Homebrew](https://brew.sh/).
+</Step>
+<Step title="Open the Razor folder">
+```bash
+cd ~/Documents/RazorBot
+```
+</Step>
+<Step title="Install dependencies">
+```bash
+npm install
+```
+</Step>
+<Step title="Create your .env">
+```bash
+cp .env.example .env
+nano .env
+```
+</Step>
+<Step title="Launch">
+```bash
+npm start
+```
+For background running: `npm install -g pm2 && pm2 start load.js --name "razor"`
+</Step>
+</Steps>
+</Tab>
+
+<Tab title="Docker" icon="docker">
+<Steps>
+<Step title="Create a Dockerfile">
+Put this in the root of the Razor folder:
+```dockerfile Dockerfile
+FROM node:22-bullseye-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential python3 curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /usr/src/app
+COPY package*.json ./
+RUN npm install --production
+COPY . .
+
+EXPOSE 5500
+CMD ["node", "load.js"]
+```
+</Step>
+<Step title="Build and run">
+```bash
+docker build -t razor-bot:3.0.1 .
+
+docker run -d \
+  --name razor \
+  --restart unless-stopped \
+  --env-file .env \
+  -p 5500:5500 \
+  razor-bot:3.0.1
+```
+</Step>
+</Steps>
+</Tab>
+
+</Tabs>
+
+---
+
+## 🔐 Step 2: Fill in your `.env`
+
+Open `.env` and paste your values. The first two blocks are **required**.
+
+```env .env
+# 🤖 BOT (REQUIRED)
+CLIENT_ID=123456789012345678
+CLIENT_SECRET=abcdef1234567890abcdef1234567890
+BOT_TOKEN=MTEw...YourLongSecretBotToken...xyz
+MONGODB_URL=mongodb+srv://razoruser:Password@cluster0.abcde.mongodb.net/razor?retryWrites=true&w=majority
+
+# 👨‍💻 DEVELOPER & LICENSE (REQUIRED)
+DEVELOPER_ID=987654321098765432
+LICENSE_KEY=XXXX-XXXX-XXXX-XXXX
+
+# 🌐 WEB DASHBOARD (OPTIONAL)
+DASHBOARD_PORT=5500
+DASHBOARD_DOMAIN=http://localhost:5500
+SESSION_SECRET=a-very-long-random-secret-key-change-this
+
+# 🔑 INTEGRATIONS (OPTIONAL)
+GEMINI_API_KEY=AIzaSy...
+SPOTIFY_CLIENT_ID=your_spotify_client_id
+SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
+
+# 🎵 LAVALINK (OPTIONAL)
+# LAVALINK_URL=lavalink.yourhost.com:443
+# LAVALINK_AUTH=youshallnotpass
+
+# 🧪 INSTANT SLASH COMMANDS FOR TESTING (OPTIONAL)
+# serverId=123456789012345678
+```
+
+### Where do I get each value?
+
+| Variable | Where to find it |
+| :-- | :-- |
+| `CLIENT_ID` | [Developer Portal](https://discord.com/developers/applications) → **General Information** → Application ID |
+| `CLIENT_SECRET` | Developer Portal → **OAuth2** → Reset Secret |
+| `BOT_TOKEN` | Developer Portal → **Bot** → Reset Token |
+| `MONGODB_URL` | [MongoDB Setup Guide](https://docs.razorbot.online/mongodb-setup) |
+| `DEVELOPER_ID` | Discord → enable Developer Mode → right-click your profile → **Copy ID** |
+| `LICENSE_KEY` | [License Portal](https://license.razorbot.online/) |
+| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/) (free) |
+| `SPOTIFY_CLIENT_ID` / `SECRET` | [Spotify Developer](https://developer.spotify.com/) (free) |
+
+<Warning>
+  Keep your `BOT_TOKEN` and `.env` private. Anyone with your token controls your bot.
+</Warning>
+
+<Note>
+  On the **Bot** page of the Developer Portal, turn **ON** all three **Privileged Gateway Intents** (Presence, Server Members, Message Content). Otherwise Razor crashes on startup with `DISALLOWED_INTENTS`.
+</Note>
+
+---
+
+## 🚀 Step 3: Launch
+
+<CodeGroup>
+```bash npm (Standard)
+npm start
+```
+```bash Direct Node
+node load.js
+```
+```bash PM2 (VPS)
+pm2 start load.js --name "razor-bot"
+```
+</CodeGroup>
+
+You should see this:
+
+```text
+ RAZOR  v3.x.x
+────────────────────────────────────────────────────────────
+[SHARD] Launched shard 0
+[START] Starting bot...
+[DATABASE] Connected to MongoDB Atlas successfully!
+[LICENSE] License validated successfully for @yourname!
+[SLASH_COMMANDS] Reloaded 140+ commands
+[DASHBOARD] Web Dashboard running on http://localhost:5500
+[READY] Logged in as Razor#1234 (ID: 123456789012345678)
+```
+
+Now type `/` in your server and explore. 🎉
+
+<Accordion title="What happens when Razor boots?" icon="gear">
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Admin as You
+    participant Load as load.js
+    participant Index as index.js
+    participant Mongo as MongoDB
+    participant Lic as License Server
+    participant Discord as Discord
+    participant Dash as Dashboard
+
+    Admin->>Load: npm start
+    Load->>Load: Validate token and DNS
+    Load->>Index: Spawn Shard 0
+    Index->>Mongo: Connect to database
+    Index->>Lic: Verify LICENSE_KEY
+    Index->>Discord: Login with intents
+    Index->>Discord: Sync slash commands
+    Index->>Dash: Start dashboard (5500)
+    Discord-->>Admin: Razor is online!
+```
+</Accordion>
+
+---
+
+## 🎨 Customize `config.js`
+
+Edit `config.js` in the root folder to change your bot's look and log channels.
+
+```javascript config.js
+module.exports = {
+  // Presence
+  status: "dnd", // "online" | "idle" | "dnd" | "invisible"
+  activityRotationInterval: 7500, // ms between status changes (0 = off)
+  activities: [
+    { type: "Watching", name: "{commands} slash commands!" },
+    { type: "Watching", name: "{servers} servers!" },
+    { type: "Watching", name: "{members} members!" },
+    { type: "Playing", name: "/help | @{username}" },
+  ],
+
+  // Branding
+  embedColor: "#fe394a",
+  noPermsMessage: "You **do not** have the permission to do that!",
+
+  // Web Dashboard
+  dashboard: {
+    enabled: true,
+    port: process.env.DASHBOARD_PORT || 5500,
+    domain: process.env.DASHBOARD_DOMAIN || "http://localhost:5500",
+    sessionSecret: process.env.SESSION_SECRET || "razor-super-secret-key-change-this",
+  },
+
+  // Log channels (paste channel IDs, "" = off)
+  slashCommandLoggingChannel: "",
+  botsuggestions: "",
+  bugreport: "",
+  feedback: "",
+
+  // Lavalink music (auto-failover in order)
+  lavalink: [
+    {
+      name: "Primary Razor Node",
+      url: process.env.LAVALINK_URL || "lavalink-v4.triniumhost.com:443",
+      auth: process.env.LAVALINK_AUTH || "free",
+      secure: true,
+    },
+    {
+      name: "Backup Local NodeLink",
+      url: "localhost:3000",
+      auth: "youshallnotpass",
+      secure: false,
+    },
+  ],
+};
+```
+
+<Tip>
+  Restart Razor after editing `.env` or `config.js`.
+</Tip>
+
+---
+
+## ❓ Troubleshooting
+
+<AccordionGroup>
+
+<Accordion title="[DISALLOWED_INTENTS] Used disallowed intents" icon="triangle-exclamation">
+**Cause:** Privileged intents aren't enabled.
+
+1. Open the [Developer Portal](https://discord.com/developers/applications) → your app → **Bot**.
+2. Under **Privileged Gateway Intents**, enable **Presence**, **Server Members** and **Message Content**.
+3. Click **Save Changes** and restart Razor.
+</Accordion>
+
+<Accordion title="MongooseServerSelectionError: connection timed out" icon="database">
+**Cause:** Atlas is blocking your host's IP.
+
+1. Open [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) → **Network Access**.
+2. **Add IP Address** → **Allow Access from Anywhere** (`0.0.0.0/0`) → **Confirm**.
+3. Wait 1–2 minutes and restart.
+</Accordion>
+
+<Accordion title="[LICENSE] Invalid or unverified license key" icon="key">
+**Cause:** Key is missing, mistyped, or not tied to your `DEVELOPER_ID`.
+
+1. Log in at the [License Portal](https://license.razorbot.online/) with the same Discord account as `DEVELOPER_ID`.
+2. Copy your key exactly, with no spaces:
+```env
+LICENSE_KEY=XXXX-XXXX-XXXX-XXXX
+```
+</Accordion>
+
+<Accordion title="Invalid OAuth2 redirect_uri (Dashboard)" icon="link">
+**Cause:** Your redirect URL doesn't match `DASHBOARD_DOMAIN`.
+
+Add the exact callback URL in [Developer Portal](https://discord.com/developers/applications) → **OAuth2** → **Redirects**, then **Save Changes**:
+- Local: `http://localhost:5500/callback`
+- Domain: `https://yourdomain.com/callback`
+</Accordion>
+
+<Accordion title="EADDRINUSE: address already in use :::5500" icon="plug">
+**Cause:** Port 5500 is taken.
+
+**Option A:** change the port in `.env`:
+```env
+DASHBOARD_PORT=5501
+DASHBOARD_DOMAIN=http://localhost:5501
+```
+**Option B (Windows):**
+```powershell
+Stop-Process -Id (Get-NetTCPConnection -LocalPort 5500).OwningProcess -Force
+```
+**Option B (Linux):**
+```bash
+sudo fuser -k 5500/tcp
+```
+</Accordion>
+
+<Accordion title="Slash commands not showing up" icon="slash">
+**Cause:** Global commands can take up to 1 hour to appear.
+
+For instant commands, add your server ID to `.env`:
+```env
+serverId=YOUR_DISCORD_SERVER_ID
+```
+</Accordion>
+
+<Accordion title="Node.js or npm build errors" icon="wrench">
+**Cause:** Node is older than v20.
+
+1. Run `node -v`, then upgrade to [Node.js 22 LTS](https://nodejs.org/).
+2. Delete `node_modules` and `package-lock.json`.
+3. Run:
+```bash
+npm install --force
+```
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+## 💬 Need Help?
+
+<CardGroup cols={3}>
+  <Card title="Docs" icon="book" href="https://docs.razorbot.online/">
+    docs.razorbot.online
+  </Card>
+  <Card title="License Portal" icon="key" href="https://license.razorbot.online/">
+    Manage your key
+  </Card>
+  <Card title="Support Server" icon="discord" href="https://discord.gg/wTwXdx7VR9">
+    Talk to us
+  </Card>
+</CardGroup>
+
+<div align="center">
+<sub>Razor Bot v3.x.x • Crafted with ❤️ by @arpandevv</sub>
+</div>

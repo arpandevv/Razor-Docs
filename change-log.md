@@ -10,7 +10,44 @@ All notable changes to the **Razor** project will be documented in this file to 
 
 ---
 
-## v3.0.0 (Latest)
+## v3.0.1 (Latest)
+
+<Note>
+  **Released: November 2026**  
+  Major security and feature update introducing the high-end Vanity URL Guard system, standalone GitHub social notification engine, smart music autoplay with Lavalink enhancements, applications wizard redesign, and comprehensive stability hardening across tickets, voice, and AI systems.
+</Note>
+
+### ✦ Added
+- **Vanity URL Guard System (`/vanityguard`)** — High-end security engine tracking real-time Discord audit logs to instantly roll back stolen or modified server vanity URLs via REST API. Features configurable punishments (`STRIP_ROLES`, `BAN`, `KICK`, `TIMEOUT`, `NONE`), audit channel alerts, trusted role whitelisting, and emergency Server Owner direct messages.
+- **GitHub Social Notification Engine (`/github`)** — Standalone multi-repository tracking engine (`/github setup`, `remove`, `list`, `test`) with 60-second batched polling, automatic commit and release announcements, API deduplication, and GitHub rate-limit header monitoring.
+- **Smart Music Autoplay & Recommendations** — Dynamic multi-source recommendation engine (Spotify, Last.fm, Deezer, and YouTube Mix) with intelligent loop/episode filtering and artist cooldowns. Automatically queues new tracks when the current queue ends, complete with dynamic progress bars and sleep timer cleanup on player destruction.
+- **Application System Role Wizard** — Interactive "Role Buttons 1–5" setup wizard for `/setup-apply` with role-named review buttons, "Role Options" legend, decision logs, and full Owner/Admin review override access.
+- **Anti-Scam Category Whitelisting (`/anti-scam whitelist-category`)** — Ability to whitelist entire channel categories to bypass image automod scanning.
+- **Owner Command Suite Additions (`/owner`)** — Added `/owner blacklist list & check`, `/owner guild leave & invite`, `/owner send-changelogs`, and modernized guild/context command registration.
+
+### ◈ Changed
+- **Menu-Apply Live Panel Synchronization** — Added `applyChannelId`, `panelMessageId`, `embedText`, and 25-option duplicate validation to application schemas so redeploying setup immediately updates existing live panels without broken state.
+- **Gemini Vision Scanner Tuning** — Updated Gemini Vision fallback chain and tightened detection confidence threshold to $\ge 0.90$ for heightened precision against crypto scam and phishing images.
+- **Enhanced Auto-Delete Engine** — Auto-delete now safely cleans up bot messages and embeds in addition to user messages, while strictly preserving pinned messages.
+- **AI Chatbot Token & Performance Upgrades** — Upgraded Gemini 3.x thinking token budget (`maxOutputTokens: 2048`), added 20-second request timeouts, automatic retryable error model fallback chain, `GEMINI_MODEL` environment override, and default presets (`gemini-3.8-flash`).
+- **Modernized Canvas Cards & Visuals** — Completely redesigned `/bot` latency card with glass tiles and progress bars; refreshed `/invite` and `/leaderboard` cards with cached background rendering and localized number formatting.
+- **Ticket Staff Permission Overhaul** — Implemented universal staff checks (`Server Owner`, `Administrator`, `ManageChannels`, or configured Handler role), preserved `ReadMessageHistory` on close while muting `SendMessages`, prevented public roles from gaining `ViewChannel` on ticket closure, and restored `AttachFiles`/`EmbedLinks` on reopen/unlock/add.
+
+### ✔ Fixed
+- **AI Ticket Triage & Summaries** — Upgraded ticket AI to `gemini-3.1-flash-lite` with a resilient multi-model fallback chain, `GEMINI_MODEL` override, and fast heuristic backup.
+- **Music Multi-Server & Collector Scoping** — Scoped now-playing button collectors strictly to matching `guildId` and message ID to prevent cross-server interactions; refined DJ/Admin checks and filter UI.
+- **Spotify Search Fallback** — Upgraded `/music play` to fall back seamlessly to default YouTube/SoundCloud search if Spotify metadata lookup fails or returns empty.
+- **Join-to-Create Permissions** — Added `Speak` and `UseVAD` permission overwrites on trust, unblock, and announce-off actions, plus full channel management permissions on room claim and transfer.
+- **Welcome Embed Configuration** — Unlocked embed customization buttons for existing setups and switched to partial `$set` updates to prevent overwriting untouched configurations.
+- **Owner Security & Network Hardening** — Removed hardcoded Discord ID bypass in `/owner premium` (now strictly verified against `process.env.DEVELOPER_ID`); configured dual Cloudflare/Google DNS (`1.1.1.1`, `8.8.8.8`) with `ipv4first` in `load.js` and `index.js` for rock-solid Discord and MongoDB Atlas DNS resolution; fixed `/owner restart` status TypeError.
+
+<Info>
+  **Audit Summary**: 0 Syntax Errors (All JS Files Checked) • 100% Discord.js v14 Ready • Production Build v3.0.1
+</Info>
+
+---
+
+## v3.0.0 (Legacy)
 
 <Note>
   **Released: September 29, 2026** — [BuiltByBit Update #284613](https://builtbybit.com/resources/razor-a-multipurpose-discord-bot.29648/update/284613/)  
