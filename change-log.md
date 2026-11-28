@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Change Logs"
 description: "Review all release updates, bug fixes, and features added to Razor."
 icon: "clock"
